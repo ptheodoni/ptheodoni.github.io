@@ -139,7 +139,7 @@
 <script>
 (function(){
 const FORM='https://tally.so/r/Yj4YQq';
-const VERSION='v10';
+const VERSION='v11';
 const NEV=16;          // χτύποι ανά ρυθμό
 const MEAN_IOI=0.6;    // μέσο διάστημα σε δευτερόλεπτα
 const PER_BLOCK=8;     // δοκιμές ανά συνθήκη
@@ -189,11 +189,14 @@ function playAudio(times){
 }
 function playFlash(times){
   return new Promise(res=>{
-    const lamp=$('lamp');const start=performance.now()+250;const ON=50;
-    const end=times[times.length-1]*1000+ON;
+    const lamp=$('lamp');const start=performance.now()+250;
+    // κάθε λάμψη κρατά έως 120 ms, αλλά πάντα αφήνει τουλάχιστον το 40% του κενού ως το επόμενο σβηστό (για να ξεχωρίζουν τα δίδυμα)
+    const ms=times.map(x=>x*1000);
+    const ON=ms.map((x,i)=>i<ms.length-1?Math.min(120,0.6*(ms[i+1]-x)):120);
+    const end=ms[ms.length-1]+120;
     function f(now){
       const t=now-start;
-      const on=times.some(x=>t>=x*1000&&t<x*1000+ON);
+      const on=ms.some((x,i)=>t>=x&&t<x+ON[i]);
       lamp.classList.toggle('on',on);
       if(t<end+50)requestAnimationFrame(f);else{lamp.classList.remove('on');setTimeout(res,300);}
     }
