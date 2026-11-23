@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ακούς τους πρώτους αριθμούς;</title>
+<title>Τυχαιότητα και κανονικότητα</title>
 <style>
   :root{--bg:#faf8f4;--fg:#1f1d1a;--mut:#6b665e;--acc:#2f5d8a;--card:#fff;--line:#e4dfd6}
   @media (prefers-color-scheme:dark){:root{--bg:#171614;--fg:#ece8e1;--mut:#a39d93;--acc:#8db4dc;--card:#211f1c;--line:#34312c}}
@@ -35,6 +35,7 @@
   td{padding:6px 4px;border-bottom:1px solid var(--line)}
   td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   .hide{display:none}
+  .st{font-size:.85em}
 </style>
 </head>
 <body>
@@ -42,31 +43,60 @@
 
 <!-- 1. Εισαγωγή & συναίνεση -->
 <section id="s-intro">
-  <h1>Ακούς τους πρώτους αριθμούς;</h1>
-  <p>Ένα σύντομο πείραμα αντίληψης (~10 λεπτά).</p>
+  <h1>Τυχαιότητα και κανονικότητα</h1>
+  <p>Ένα σύντομο πείραμα με δύο ερωτήσεις. Κάθε τεστ παίρνει 2–3 λεπτά· κάνε όσα θέλεις.</p>
   <div class="card">
-    <p>Σε κάθε δοκιμή θα δεις ή θα ακούσεις <b>έναν ρυθμό</b>.</p>
-    <p>Είναι είτε οι <b>πρώτοι αριθμοί</b> (κάθε χτύπος ένας πρώτος· η απόσταση ανάμεσα στους χτύπους είναι η απόσταση ανάμεσα στους πρώτους), είτε <b>τυχαίοι</b> περιττοί αριθμοί με την ίδια πυκνότητα και την ίδια διάρκεια.</p>
-    <p>Εσύ λες: <b>πρώτοι</b> ή <b>τυχαίοι</b>; Αν δεν είσαι σίγουρη/ος, διάλεξε αυτό που σου φαίνεται.</p>
-    <p>Πρώτα θα χτυπήσεις 200 φορές με τυχαίο ρυθμό. Μετά έρχεται το κύριο μέρος, που έχει τρία κομμάτια: <b>ήχος</b>, <b>φως που αναβοσβήνει</b>, <b>μπάλα που αναπηδά</b> (η μπάλα ακουμπά το έδαφος σε κάθε αριθμό· όσο μεγαλύτερη η απόσταση, τόσο ψηλότερο και μακρύτερο το άλμα). Πριν από κάθε μέρος βλέπεις δύο παραδείγματα με ετικέτα.</p>
+    <h2>1. Μπορείς να φτιάξεις τυχαιότητα;</h2>
+    <p>Θα χτυπήσεις 200 φορές, όσο πιο <b>τυχαία</b> μπορείς.</p>
+    <h2>2. Αναγνωρίζεις την τυχαιότητα;</h2>
+    <p>Θα ακούσεις ή θα δεις έναν ρυθμό. Μερικοί ρυθμοί είναι <b>τυχαίοι</b>. Άλλοι μοιάζουν τυχαίοι, αλλά κρύβουν μια <b>κανονικότητα</b>.</p>
+    <p>Εσύ λες κάθε φορά: <b>τυχαίο</b> ή <b>έχει κανονικότητα</b>; Δεν χρειάζεται να ξέρεις γιατί· πήγαινε με την αίσθησή σου.</p>
+    <p class="mut">Ο ρυθμός έρχεται ως ήχος, ως φως που αναβοσβήνει ή ως μπάλα που αναπηδά. Πριν από κάθε μέρος βλέπεις δύο παραδείγματα.</p>
   </div>
   <div class="card">
     <h2>Πριν ξεκινήσεις</h2>
     <p>• Καλύτερα με ακουστικά, σε ήσυχο μέρος.<br>• Βάλε την ένταση σε άνετο επίπεδο.<br>• Μπορείς να ξαναπαίξεις έναν ρυθμό με το «↻ Ξανά» πριν απαντήσεις.</p>
     <h2>Συναίνεση</h2>
-    <p class="mut">Η συμμετοχή είναι εθελοντική και ανώνυμη. Δεν καταγράφεται όνομα, email ή διεύθυνση IP από αυτή τη σελίδα. Στο τέλος, τα αποτελέσματα (σωστές απαντήσεις ανά συνθήκη) στέλνονται μαζί με λίγες ερωτήσεις (ηλικία, μουσική εκπαίδευση) μόνο αν πατήσεις «Υποβολή». Μπορείς να σταματήσεις οποιαδήποτε στιγμή.</p>
+    <p class="mut">Η συμμετοχή είναι εθελοντική και ανώνυμη. Δεν καταγράφεται όνομα, email ή διεύθυνση IP από αυτή τη σελίδα. Τα αποτελέσματα στέλνονται μαζί με λίγες ερωτήσεις (ηλικία, μουσική εκπαίδευση) μόνο αν πατήσεις «Υποβολή». Μπορείς να σταματήσεις οποιαδήποτε στιγμή.</p>
     <p class="mut">Υπεύθυνη έρευνας: Δρ. Παναγιώτα Θεοδώνη.</p>
     <label class="ck"><input type="checkbox" id="consent"> <span>Είμαι 18 ετών και άνω και συμφωνώ να συμμετάσχω.</span></label>
   </div>
-  <div class="row"><button id="b-start" disabled>Ξεκίνα</button></div>
+  <div class="row"><button id="b-start" disabled>Συνέχεια</button></div>
 </section>
 
-<!-- 1β. Παραγωγή: 200 τυχαία χτυπήματα -->
-<section id="s-tap" class="hide">
-  <div class="mut">Μέρος 1 · Χτυπήματα</div>
-  <h1>Χτύπα τυχαία</h1>
+<!-- Μενού -->
+<section id="s-menu" class="hide">
+  <h1>Διάλεξε ένα τεστ</h1>
+  <p class="mut">Κάνε όσα θέλεις, με όποια σειρά θέλεις. Αν βαρεθείς ένα, πάτα «← Αρχή» και διάλεξε άλλο. Κάθε τεστ που τελειώνεις μετράει, ακόμα κι αν δεν τα κάνεις όλα.</p>
   <div class="card">
-    <p>Χτύπα <b>200 φορές</b> με όσο πιο <b>τυχαίο</b> ρυθμό μπορείς, όπως εσύ νομίζεις ότι είναι η τυχαιότητα.</p>
+    <h2>1. Μπορείς να φτιάξεις τυχαιότητα;</h2>
+    <div class="row"><button class="b-test" data-m="t">👆 Χτυπήματα <span class="st" id="st-t"></span></button></div>
+  </div>
+  <div class="card">
+    <h2>2. Αναγνωρίζεις την τυχαιότητα;</h2>
+    <div class="row">
+      <button class="b-test" data-m="a">🔊 Ήχος <span class="st" id="st-a"></span></button>
+      <button class="b-test" data-m="f">💡 Φως <span class="st" id="st-f"></span></button>
+      <button class="b-test" data-m="b">⚪ Μπάλα <span class="st" id="st-b"></span></button>
+    </div>
+  </div>
+  <div class="card hide" id="rescard">
+    <h2>Τα αποτελέσματά σου</h2>
+    <table id="restab"></table>
+    <p class="mut hide" id="chance">Αν απαντούσε κανείς στην τύχη, θα περιμέναμε περίπου 50%.</p>
+    <p class="hide" id="secret"><b>Το μυστικό:</b> οι ρυθμοί «με κανονικότητα» ήταν οι <b>πρώτοι αριθμοί</b> (2, 3, 5, 7, 11, 13…). Κάθε χτύπος ήταν ένας πρώτος και η απόσταση ανάμεσα στους χτύπους ήταν η απόσταση ανάμεσα στους πρώτους. Οι τυχαίοι είχαν την ίδια πυκνότητα και την ίδια διάρκεια.</p>
+    <p><b>Στείλε τα αποτελέσματα</b> (όσα τεστ έχεις κάνει) και απάντησε σε 4 σύντομες ερωτήσεις. Χωρίς αυτό δεν καταγράφονται. Αν κάνεις κι άλλο τεστ μετά, μπορείς να ξαναστείλεις.</p>
+    <div class="row"><a id="submitlink" target="_blank" rel="noopener"><button>Υποβολή</button></a></div>
+  </div>
+</section>
+
+<!-- Χτυπήματα -->
+<section id="s-tap" class="hide">
+  <div class="row" style="margin:0 0 10px"><button class="sec b-home">← Αρχή</button></div>
+  <div class="mut">Ερώτηση 1</div>
+  <h1>Μπορείς να φτιάξεις τυχαιότητα;</h1>
+  <div class="card">
+    <p>Χτύπα <b>200 φορές</b> όσο πιο <b>τυχαία</b> μπορείς, όπως εσύ νιώθεις την τυχαιότητα.</p>
     <p class="mut">Πάτα το πλαίσιο παρακάτω (ή το πλήκτρο κενό στον υπολογιστή). Δεν υπάρχει σωστό ή λάθος.</p>
   </div>
   <div id="tappad" style="height:220px;border-radius:14px;background:var(--acc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.4rem;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer">
@@ -75,21 +105,9 @@
   <div class="row"><button class="sec" id="b-tapreset">Από την αρχή</button></div>
 </section>
 
-<!-- 1γ. Επιλογή πρώτου μέρους -->
-<section id="s-choose" class="hide">
-  <div class="card">
-    <h2>Τώρα το δεύτερο μέρος: ποιο θες πρώτο;</h2>
-    <p class="mut">Τα άλλα δύο θα ακολουθήσουν σε τυχαία σειρά.</p>
-    <div class="row">
-      <button class="b-first" data-m="a">🔊 Ήχος</button>
-      <button class="b-first" data-m="f">💡 Φως</button>
-      <button class="b-first" data-m="b">⚪ Μπάλα</button>
-    </div>
-  </div>
-</section>
-
-<!-- 2. Κύριο μέρος -->
+<!-- Αναγνώριση -->
 <section id="s-run" class="hide">
+  <div class="row" style="margin:0 0 10px"><button class="sec b-home">← Αρχή</button></div>
   <div class="mut" id="blockname"></div>
   <div class="prog"><div id="progbar"></div></div>
   <div class="mut" id="trialinfo"></div>
@@ -105,16 +123,15 @@
   </div>
 </section>
 
-<!-- 3. Τέλος -->
-<section id="s-end" class="hide">
-  <h1>Τέλος!</h1>
+<!-- Ολοκλήρωση τεστ -->
+<section id="s-done" class="hide">
+  <h1>✓ Ολοκληρώθηκε!</h1>
   <div class="card">
-    <table id="restab"></table>
-    <p class="mut">Αν απαντούσαμε στην τύχη, θα περιμέναμε περίπου 50%.</p>
-  </div>
-  <div class="card">
-    <p><b>Ένα τελευταίο βήμα:</b> πάτα «Υποβολή» για να στείλεις τα αποτελέσματα και να απαντήσεις σε 4 σύντομες ερωτήσεις. Χωρίς αυτό, τα αποτελέσματα δεν καταγράφονται.</p>
-    <div class="row"><a id="submitlink" target="_blank" rel="noopener"><button>Υποβολή</button></a></div>
+    <p id="donemsg"></p>
+    <div class="row">
+      <a id="submitlink2" target="_blank" rel="noopener"><button>Στείλε τα αποτελέσματα</button></a>
+      <button class="sec b-home">Κάνε άλλο τεστ</button>
+    </div>
   </div>
 </section>
 
@@ -122,14 +139,14 @@
 <script>
 (function(){
 const FORM='https://tally.so/r/Yj4YQq';
-const VERSION='v7';
+const VERSION='v9';
 const NEV=16;          // χτύποι ανά ρυθμό
 const MEAN_IOI=0.6;    // μέσο διάστημα σε δευτερόλεπτα
 const PER_BLOCK=8;     // δοκιμές ανά συνθήκη
 const NAMES={a:'Ήχος',f:'Φως που αναβοσβήνει',b:'Μπάλα που αναπηδά'};
 
 const $=id=>document.getElementById(id);
-const show=id=>{['s-intro','s-tap','s-choose','s-run','s-end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0);};
+const show=id=>{['s-intro','s-menu','s-tap','s-run','s-done'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0);};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
@@ -152,9 +169,11 @@ function makePair(){
 }
 
 // ---------- παρουσίαση ----------
-let ctx=null;
-function ensureAudio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}
+let ctx=null,master=null;
+function ensureAudio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();if(!master){master=ctx.createGain();master.connect(ctx.destination);}}
+function muteAudio(){if(master){master.disconnect();master=null;}}
 function playAudio(times){
+  ensureAudio();
   return new Promise(res=>{
     const t0=ctx.currentTime+0.25;
     times.forEach(t=>{
@@ -163,7 +182,7 @@ function playAudio(times){
       g.gain.setValueAtTime(0,t0+t);
       g.gain.linearRampToValueAtTime(0.35,t0+t+0.005);
       g.gain.exponentialRampToValueAtTime(0.001,t0+t+0.07);
-      o.connect(g).connect(ctx.destination);o.start(t0+t);o.stop(t0+t+0.08);
+      o.connect(g).connect(master);o.start(t0+t);o.stop(t0+t+0.08);
     });
     setTimeout(res,(0.25+times[times.length-1]+0.4)*1000);
   });
@@ -215,90 +234,116 @@ function setStage(mod){
 }
 function present(mod,times){return mod==='a'?playAudio(times):mod==='f'?playFlash(times):playBall(times);}
 
+const ABORT={};let gen=0,pending=null;
+function chk(g){if(g!==gen)throw ABORT;}
 function buttons(list){
   return new Promise(res=>{
-    const b=$('btns');b.innerHTML='';
-    list.forEach(([lab,val,sec])=>{const x=document.createElement('button');x.textContent=lab;if(sec)x.className='sec';x.onclick=()=>{b.innerHTML='';res(val);};b.appendChild(x);});
+    const b=$('btns');b.innerHTML='';pending=res;
+    list.forEach(([lab,val,sec])=>{const x=document.createElement('button');x.textContent=lab;if(sec)x.className='sec';x.onclick=()=>{b.innerHTML='';pending=null;res(val);};b.appendChild(x);});
   });
 }
 
 // ---------- ροή ----------
-const pid=Math.random().toString(36).slice(2,10);
-let order=shuffle(['a','f','b']);
-const TOTAL=order.length*PER_BLOCK;
-const log=[];let done=0;
-// σε κάθε μέρος, μισές δοκιμές πρώτοι, μισές τυχαίοι, σε τυχαία σειρά
-const truth={};['a','f','b'].forEach(m=>{truth[m]=shuffle(Array.from({length:PER_BLOCK},(_,i)=>i<PER_BLOCK/2));});
+function store(k,v){try{localStorage.setItem('peirama_'+k,JSON.stringify(v));}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem('peirama_'+k));}catch(e){return null;}}
+const pid=load('pid')||Math.random().toString(36).slice(2,10);store('pid',pid);
+const results=load('results')||{};   // a/f/b -> {trials:[...]}, t -> {iv:[...]}
+const doneOrder=load('order')||[];
+function markDone(m,data){results[m]=data;const i=doneOrder.indexOf(m);if(i>=0)doneOrder.splice(i,1);doneOrder.push(m);store('results',results);store('order',doneOrder);}
 
-async function examples(mod){
+async function examples(mod,g){
   $('trialinfo').textContent='Παραδείγματα';
   $('msg').textContent='Πρώτα δύο παραδείγματα, με ετικέτα.';
-  await buttons([['Έτοιμη/ος',1]]);
+  await buttons([['Έτοιμη/ος',1]]);chk(g);
   const p=makePair();
-  for(const [lab,times] of shuffle([['Πρώτοι',p.prime],['Τυχαίοι',p.rand]])){
+  for(const [lab,times] of shuffle([['Έχει κανονικότητα',p.prime],['Τυχαίο',p.rand]])){
     setStage(mod);$('tag').textContent=lab;$('msg').textContent='';
-    await present(mod,times);
-    await sleep(700);
+    await present(mod,times);chk(g);
+    await sleep(700);chk(g);
   }
   $('tag').textContent='';
   $('msg').textContent='Θες να τα ξαναδείς;';
-  const again=await buttons([['Ξανά',1,true],['Συνέχεια',0]]);
-  if(again)return examples(mod);
+  const again=await buttons([['Ξανά',1,true],['Συνέχεια',0]]);chk(g);
+  if(again)return examples(mod,g);
 }
 
-async function trial(mod,k){
-  $('trialinfo').textContent=`Δοκιμή ${k+1} από ${PER_BLOCK}`;
-  $('msg').textContent='';
-  await buttons([['Παίξε',1]]);
-  const p=makePair();
-  const isP=truth[mod][k];
-  let plays=0,r;
-  while(true){
-    setStage(mod);$('tag').textContent='';$('msg').textContent='';
-    await present(mod,isP?p.prime:p.rand);plays++;
-    $('msg').textContent='Ήταν πρώτοι ή τυχαίοι;';
-    r=await buttons([['↻ Ξανά','again',true],['Πρώτοι','P'],['Τυχαίοι','R']]);
-    if(r!=='again')break;
-  }
-  const correct=isP?'P':'R';
-  log.push({mod,correct,resp:r,N:p.N,plays});
-  done++;$('progbar').style.width=(100*done/TOTAL)+'%';
-}
-
-async function run(){
+async function runTest(mod){
+  const g=++gen;
+  const truth=shuffle(Array.from({length:PER_BLOCK},(_,i)=>i<PER_BLOCK/2));
+  const tr=[];
   show('s-run');
-  for(let bi=0;bi<order.length;bi++){
-    const mod=order[bi];
-    $('blockname').textContent=`Μέρος ${bi+1} από 3 · ${NAMES[mod]}`;
-    setStage(mod);
-    await examples(mod);
-    for(let k=0;k<PER_BLOCK;k++)await trial(mod,k);
-    if(bi<order.length-1){
-      $('trialinfo').textContent='';$('msg').textContent='Τέλος αυτού του μέρους. Πάρε μια ανάσα.';
-      await buttons([['Επόμενο μέρος',1]]);
+  $('blockname').textContent='Ερώτηση 2 · '+NAMES[mod];
+  $('progbar').style.width='0%';$('tag').textContent='';
+  setStage(mod);
+  try{
+    await examples(mod,g);
+    for(let k=0;k<PER_BLOCK;k++){
+      $('trialinfo').textContent=`Δοκιμή ${k+1} από ${PER_BLOCK}`;
+      $('msg').textContent='';
+      await buttons([['Παίξε',1]]);chk(g);
+      const p=makePair();const isP=truth[k];
+      let plays=0,r;
+      while(true){
+        setStage(mod);$('tag').textContent='';$('msg').textContent='';
+        await present(mod,isP?p.prime:p.rand);chk(g);plays++;
+        $('msg').textContent='Τυχαίο ή έχει κανονικότητα;';
+        r=await buttons([['↻ Ξανά','again',true],['Έχει κανονικότητα','P'],['Τυχαίο','R']]);chk(g);
+        if(r!=='again')break;
+      }
+      tr.push({c:isP?'P':'R',r,N:p.N,plays});
+      $('progbar').style.width=(100*(k+1)/PER_BLOCK)+'%';
     }
-  }
-  finish();
+  }catch(e){if(e===ABORT)return;throw e;}
+  markDone(mod,{trials:tr});
+  const sc=tr.filter(t=>t.c===t.r).length;
+  testDone(`${NAMES[mod]}: ${sc} σωστές από ${PER_BLOCK} (${Math.round(100*sc/PER_BLOCK)}%).`);
 }
 
-function finish(){
-  const sc=m=>log.filter(t=>t.mod===m&&t.resp===t.correct).length;
-  const tot=log.filter(t=>t.resp===t.correct).length;
-  const rows=[['Ήχος',sc('a'),PER_BLOCK],['Φως',sc('f'),PER_BLOCK],['Μπάλα',sc('b'),PER_BLOCK],['<b>Σύνολο</b>',tot,TOTAL]];
-  const ts=tapStats();
-  $('restab').innerHTML=rows.map(([n,s,o])=>`<tr><td>${n}</td><td>${s}/${o} (${Math.round(100*s/o)}%)</td></tr>`).join('')
-    +(ts?`<tr><td>Τα χτυπήματά σου: ποικιλία (CV)</td><td>${ts.cv.toFixed(2)}</td></tr><tr><td>Τα χτυπήματά σου: συσχέτιση διαδοχικών (lag-1)</td><td>${ts.lag1.toFixed(2)}</td></tr>`:'');
-  const trials=log.map(t=>t.mod+t.correct+t.resp+t.N+'x'+t.plays).join('-');
-  const q=new URLSearchParams({pid,version:VERSION,score_total:tot,score_audio:sc('a'),score_flash:sc('f'),score_ball:sc('b'),trials:order.join('')+':'+trials,
+function testDone(text){
+  $('donemsg').textContent=text+' Μπορείς να στείλεις τα αποτελέσματα τώρα ή να κάνεις κι άλλο τεστ.';
+  updateMenu();show('s-done');
+}
+
+function goHome(){
+  gen++;muteAudio();
+  if(pending){const p=pending;pending=null;$('btns').innerHTML='';p(null);}
+  updateMenu();show('s-menu');
+}
+
+function submitURL(){
+  const sc=m=>results[m]?results[m].trials.filter(t=>t.c===t.r).length:'';
+  const pm=['a','f','b'].filter(m=>results[m]);
+  const tot=pm.reduce((s,m)=>s+sc(m),0);
+  const trials=doneOrder.join('')+':'+pm.map(m=>results[m].trials.map(t=>m+t.c+t.r+t.N+'x'+t.plays).join('-')).join('-');
+  const ts=results.t||null;
+  return FORM+'?'+new URLSearchParams({pid,version:VERSION,score_total:pm.length?tot+'/'+pm.length*PER_BLOCK:'',
+    score_audio:sc('a'),score_flash:sc('f'),score_ball:sc('b'),trials,
     tap_cv:ts?ts.cv.toFixed(3):'',tap_lag1:ts?ts.lag1.toFixed(3):'',tap_long:ts?ts.long.toFixed(3):'',
-    taps:ts?ts.iv.map(v=>Math.round(v)).join('.'):''});
-  $('submitlink').href=FORM+'?'+q.toString();
-  show('s-end');
+    taps:ts?ts.iv.map(v=>Math.round(v)).join('.'):''}).toString();
 }
 
-const firstBtns=[...document.querySelectorAll('.b-first')];
+function updateMenu(){
+  ['t','a','f','b'].forEach(m=>{$('st-'+m).textContent=results[m]?'✓':'';});
+  const any=Object.keys(results).length>0;
+  $('rescard').classList.toggle('hide',!any);
+  const rows=[];
+  ['a','f','b'].forEach(m=>{if(results[m]){const s=results[m].trials.filter(t=>t.c===t.r).length;rows.push(`<tr><td>${NAMES[m]}</td><td>${s}/${PER_BLOCK} (${Math.round(100*s/PER_BLOCK)}%)</td></tr>`);}});
+  const ts=results.t;
+  if(ts)rows.push(`<tr><td>Χτυπήματα: ποικιλία (CV)</td><td>${ts.cv.toFixed(2)}</td></tr><tr><td>Χτυπήματα: συσχέτιση διαδοχικών (lag-1)</td><td>${ts.lag1.toFixed(2)}</td></tr>`);
+  $('restab').innerHTML=rows.join('');
+  const perc=['a','f','b'].some(m=>results[m]);
+  $('chance').classList.toggle('hide',!perc);$('secret').classList.toggle('hide',!perc);
+  const u=submitURL();$('submitlink').href=u;$('submitlink2').href=u;
+}
+
 $('consent').onchange=e=>{$('b-start').disabled=!e.target.checked;};
-$('b-start').onclick=()=>{ensureAudio();show('s-tap');};
+$('b-start').onclick=()=>{ensureAudio();updateMenu();show('s-menu');};
+document.querySelectorAll('.b-home').forEach(b=>b.onclick=goHome);
+document.querySelectorAll('.b-test').forEach(b=>b.onclick=()=>{
+  const m=b.dataset.m;ensureAudio();
+  if(m==='t'){gen++;taps=[];$('tapcount').textContent='0 / '+NTAP;show('s-tap');}
+  else runTest(m);
+});
 // ---------- χτυπήματα ----------
 const NTAP=200;let taps=[];
 function tap(){
@@ -308,7 +353,10 @@ function tap(){
   taps.push(now);
   $('tapcount').textContent=taps.length+' / '+NTAP;
   const pad=$('tappad');pad.style.opacity=.75;setTimeout(()=>pad.style.opacity=1,60);
-  if(taps.length===NTAP)setTimeout(()=>show('s-choose'),400);
+  if(taps.length===NTAP)setTimeout(()=>{
+    const ts=tapStats();markDone('t',ts);
+    testDone('Τα 200 χτυπήματα καταγράφηκαν.');
+  },400);
 }
 $('tappad').addEventListener('pointerdown',e=>{e.preventDefault();tap();});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('s-tap').classList.contains('hide')){e.preventDefault();if(!e.repeat)tap();}});
@@ -323,11 +371,6 @@ function tapStats(){
   let c=0;for(let i=1;i<z.length;i++)c+=(z[i]-mean)*(z[i-1]-mean);
   return {iv,cv:sd/mean,lag1:c/((z.length-1)*sd*sd),long:z.filter(v=>v>3*mean).length/z.length};
 }
-firstBtns.forEach(b=>b.onclick=()=>{
-  const m=b.dataset.m;
-  order=[m,...shuffle(['a','f','b'].filter(x=>x!==m))];
-  ensureAudio();run();
-});
 })();
 </script>
 </body>
