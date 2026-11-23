@@ -20,10 +20,10 @@
   button:disabled{opacity:.4;cursor:default}
   .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
   #stage{height:260px;display:flex;align-items:center;justify-content:center;position:relative}
-  #stage.dark{background:#000;border-radius:10px;color:#fff}
-  #lamp{width:120px;height:120px;border-radius:50%;background:#000;transition:none;position:relative}
-  #lamp::after{content:"";position:absolute;left:57px;top:57px;width:6px;height:6px;border-radius:50%;background:#555}
-  #lamp.on{background:#fff;box-shadow:0 0 30px #fff}
+  #stage.dark{background:#fff;border-radius:10px;color:#000}
+  #lamp{width:120px;height:120px;border-radius:50%;background:#fff;transition:none;position:relative}
+  #lamp::after{content:"";position:absolute;left:57px;top:57px;width:6px;height:6px;border-radius:50%;background:#999}
+  #lamp.on{background:#000}
   #ballbox{position:relative;width:200px;height:240px;border-bottom:3px solid var(--mut)}
   #ball{position:absolute;left:80px;width:40px;height:40px;border-radius:50%;background:var(--acc);bottom:0}
   #spk{font-size:64px;opacity:.5}
@@ -139,7 +139,7 @@
 <script>
 (function(){
 const FORM='https://tally.so/r/Yj4YQq';
-const VERSION='v9';
+const VERSION='v10';
 const NEV=16;          // χτύποι ανά ρυθμό
 const MEAN_IOI=0.6;    // μέσο διάστημα σε δευτερόλεπτα
 const PER_BLOCK=8;     // δοκιμές ανά συνθήκη
