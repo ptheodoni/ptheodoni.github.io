@@ -7,7 +7,7 @@ author_profile: true
 
 2026
 ---- 
-**December**  
+**November**  
 Created and launched the [interactive map of Greek women intellectuals](https://noes.gr/en/research/theodoni-lab/greek-women-intellectuals/) through 30 centuries, from the 7th century BCE to the early 20th century AD.  
 It includes the female Ancient Greek philosophers, whose original surviving works you can read in [Lexis Link](https://logoplex.app/lexis).  
 
