@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slow-motion dog viewer</title>
-<meta name="claude:search" content="A player that shows a random-dot clip with a chosen time between frames, starting extremely slow. A speed slider, presets and frame stepping let you find the frame interval at which a hidden moving figure becomes visible. Dark, minimal, lab-tool look.">
+<meta name="claude:search" content="A player that shows a random-dot clip with a chosen time between frames, starting extremely slow. A speed slider, presets and frame stepping let you find the frame interval at which a hidden moving figure becomes visible, optionally with a black screen between frames to test visual memory. Dark, minimal, lab-tool look.">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mut:#9aa6d6;--acc:#f7e463;--card:#141f4a}
@@ -22,11 +22,13 @@ button.on{background:var(--acc);color:#0b1433;border-color:var(--acc)}
 main{max-width:1000px;margin:auto;padding:16px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}
 header p{margin:0;color:var(--mut)}
-video{width:100%;max-height:70vh;display:block;background:#000;border-radius:12px;object-fit:contain}
+#wrap{position:relative;border-radius:12px;overflow:hidden;background:#000}
+video{width:100%;max-height:70vh;display:block;background:#000;object-fit:contain}
+#blk{position:absolute;inset:0;background:#000;display:none}
 </style>
 <main>
 <header><h1>How long can frames be apart and you still see the dog?</h1><p>The video starts extremely slow. Speed it up step by step and note the time between frames at which the dog first appears.</p></header>
-<video id="v" src="dog.mp4" muted playsinline preload="auto"></video>
+<div id="wrap"><video id="v" src="dog.mp4" muted playsinline preload="auto"></video><div id="blk"></div></div>
 
 <style>
 .panel{margin-top:14px;display:grid;gap:14px}
@@ -38,11 +40,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <section class="panel">
-  <div class="speed"><span class="big" id="gap"></span><span class="mut">between frames</span></div>
+  <div class="speed"><span class="big" id="gap"></span><span class="mut" id="gaplab">between frames</span></div>
   <div class="speed"><span class="big2" id="sp">1×</span><span class="mut" id="info"></span></div>
   <label class="mut" for="sl">Speed: starts at the slowest (0.00001×). Drag right to speed up, towards 1×.</label>
   <input id="sl" type="range" min="0" max="1000" value="0">
   <div class="row" id="pre"></div>
+  <label class="mut" for="bl">Black screen between frames: <b id="blv">off</b> (0 = off). With a blank, you must remember the previous frame to see the dog.</label>
+  <input id="bl" type="range" min="0" max="100" value="0">
+  <div class="row" id="blpre"></div>
   <div class="row">
     <button id="pp" class="on">Pause</button>
     <button id="back">◀ 1 frame</button>
@@ -50,7 +55,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
     <button id="rst">Restart</button>
   </div>
   <p class="mut" id="pos"></p>
-  <p class="mut">Keyboard: space = play/pause, ← → = one frame, ↑ ↓ = faster/slower. The original is 60 frames per second, 14 seconds long, and loops.</p>
+  <p class="mut">With a blank, the speed slider sets how long each frame stays on screen. Keyboard: space = play/pause, ← → = one frame, ↑ ↓ = faster/slower. The original is 60 frames per second, 14 seconds long, and loops.</p>
 </section>
 </main>
 
@@ -67,7 +72,11 @@ const fmt=r=>r>=0.1?r.toFixed(2).replace(/0$/,''):+r.toPrecision(2)+'';
 function show(){
   sp.textContent=fmt(rate)+'×';
   const fps=FPS*rate,gap=1000/fps;
-  document.getElementById('gap').textContent=gap<1000?Math.round(gap)+' ms':gap<60000?(gap/1000).toFixed(gap<10000?2:1)+' s':(gap/60000).toFixed(1)+' min';
+  const ft=x=>x<1000?Math.round(x)+' ms':x<60000?(x/1000).toFixed(x<10000?2:1)+' s':(x/60000).toFixed(1)+' min';
+  document.getElementById('gap').textContent=blank>0?ft(gap)+' + '+ft(blank)+' black':ft(gap);
+  document.getElementById('gaplab').textContent=blank>0?'each frame on screen, then black':'between frames';
+  document.getElementById('blv').textContent=blank>0?ft(blank):'off';
+  document.querySelectorAll('#blpre button').forEach(b=>b.classList.toggle('on',+b.dataset.b===blank));
   info.textContent=fps>=1?`≈ ${fps.toFixed(fps<10?1:0)} new frames per second · 1 s of the original lasts ${(1/rate).toFixed(rate<0.1?0:1)} s`:`1 new frame every ${(1/fps).toFixed(1)} s · 1 s of the original lasts ${(1/rate).toFixed(0)} s`;
   pos.textContent=`Frame ${Math.floor(t*FPS)+1} of ${Math.round((v.duration||14.07)*FPS)}`;
   document.querySelectorAll('#pre button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-rate)<1e-9));
@@ -75,10 +84,25 @@ function show(){
 function setRate(r){rate=Math.min(1,Math.max(MIN,r));sl.value=toSlider(rate);show()}
 function seek(){if(seeking)return;const d=v.duration||14.07;t=((t%d)+d)%d;seeking=true;v.currentTime=t}
 v.addEventListener('seeked',()=>{seeking=false});
+let blank=0,phase='on',ph0=0;
+const blk=document.getElementById('blk');
 function loop(now){
-  if(last!==null&&playing){t+=(now-last)/1000*rate;seek()}
+  if(blank===0||!playing){
+    blk.style.display='none';
+    if(last!==null&&playing){t+=(now-last)/1000*rate;seek()}
+  }else{
+    const on=1000/(FPS*rate);
+    if(phase==='on'&&now-ph0>=on){phase='off';ph0=now;blk.style.display='block';t=(Math.floor(t*FPS+1e-6)+1)/FPS+0.001;seek()}
+    else if(phase==='off'&&now-ph0>=blank&&!seeking){phase='on';ph0=now;blk.style.display='none'}
+  }
   last=now;show();requestAnimationFrame(loop);
 }
+const blMs=x=>Math.round(3000*(x/100)**2);
+const blPresets=[0,50,100,200,300,500,1000,2000,3000];
+document.getElementById('blpre').innerHTML=blPresets.map(b=>`<button data-b="${b}">${b?b+' ms':'no blank'}</button>`).join('');
+function setBlank(ms){blank=ms;document.getElementById('bl').value=Math.round(100*Math.sqrt(ms/3000));phase='on';ph0=performance.now()}
+document.getElementById('bl').addEventListener('input',e=>{blank=blMs(+e.target.value);phase='on';ph0=performance.now()});
+document.getElementById('blpre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBlank(+b.dataset.b)});
 sl.addEventListener('input',()=>{rate=toRate(+sl.value);show()});
 document.getElementById('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRate(+b.dataset.r)});
 function toggle(){playing=!playing;pp.textContent=playing?'Pause':'Play';pp.classList.toggle('on',playing)}
