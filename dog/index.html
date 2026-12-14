@@ -24,11 +24,12 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bott
 header p{margin:0;color:var(--mut)}
 #wrap{position:relative;border-radius:12px;overflow:hidden;background:#000}
 video{width:100%;max-height:70vh;display:block;background:#000;object-fit:contain}
+#v2{position:absolute;inset:0;height:100%;visibility:hidden}
 #blk{position:absolute;inset:0;background:#000;display:none}
 </style>
 <main>
 <header><h1>How long can frames be apart and you still see the dog?</h1><p>The video starts extremely slow. Speed it up step by step and note the time between frames at which the dog first appears.</p></header>
-<div id="wrap"><video id="v" src="dog.mp4" muted playsinline preload="auto"></video><div id="blk"></div></div>
+<div id="wrap"><video id="v" src="dog.mp4" muted playsinline preload="auto"></video><video id="v2" src="dog.mp4" muted playsinline preload="auto"></video><div id="blk"></div></div>
 
 <style>
 .panel{margin-top:14px;display:grid;gap:14px}
@@ -55,6 +56,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
     <button id="rst">Restart</button>
   </div>
   <p class="mut" id="pos"></p>
+  <p class="mut" id="meas"></p>
   <p class="mut">With a blank, the speed slider sets how long each frame stays on screen. Keyboard: space = play/pause, ← → = one frame, ↑ ↓ = faster/slower. The original is 60 frames per second, 14 seconds long, and loops.</p>
 </section>
 </main>
@@ -78,34 +80,52 @@ function show(){
   document.getElementById('blv').textContent=blank>0?ft(blank):'off';
   document.querySelectorAll('#blpre button').forEach(b=>b.classList.toggle('on',+b.dataset.b===blank));
   info.textContent=fps>=1?`≈ ${fps.toFixed(fps<10?1:0)} new frames per second · 1 s of the original lasts ${(1/rate).toFixed(rate<0.1?0:1)} s`:`1 new frame every ${(1/fps).toFixed(1)} s · 1 s of the original lasts ${(1/rate).toFixed(0)} s`;
-  pos.textContent=`Frame ${Math.floor(t*FPS)+1} of ${Math.round((v.duration||14.07)*FPS)}`;
+  pos.textContent=`Frame ${(dbl?k:Math.floor(t*FPS))+1} of ${Math.round((v.duration||14.07)*FPS)}`;
   document.querySelectorAll('#pre button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-rate)<1e-9));
 }
 function setRate(r){rate=Math.min(1,Math.max(MIN,r));sl.value=toSlider(rate);show()}
 function seek(){if(seeking)return;const d=v.duration||14.07;t=((t%d)+d)%d;seeking=true;v.currentTime=t}
 v.addEventListener('seeked',()=>{seeking=false});
 let blank=0,phase='on',ph0=0;
-const blk=document.getElementById('blk');
+const blk=document.getElementById('blk'),v2=document.getElementById('v2'),meas=document.getElementById('meas');
+let cur=v,nxt=v2,nxtReady=false,k=0,dbl=false,offs=[],ons=[];
+v2.addEventListener('seeked',()=>{if(nxt===v2)nxtReady=true});
+v.addEventListener('seeked',()=>{if(dbl&&nxt===v)nxtReady=true});
+const D=()=>v.duration||14.07,N=()=>Math.round(D()*FPS);
+const ft2=x=>Math.round(x)+' ms';
+function prefetch(){nxtReady=false;nxt.currentTime=(((k+1)%N())/FPS)+0.001}
+function startDbl(){dbl=true;k=Math.floor(t*FPS+1e-6)%N();cur=v;nxt=v2;v.style.visibility='visible';v2.style.visibility='hidden';seeking=false;v.currentTime=k/FPS+0.001;prefetch();phase='on';ph0=performance.now();offs=[];ons=[]}
+function stopDbl(){if(!dbl)return;dbl=false;t=k/FPS+0.001;v.style.visibility='visible';v2.style.visibility='hidden';blk.style.display='none';seeking=false;v.currentTime=t}
 function loop(now){
   if(blank===0||!playing){
+    if(dbl&&blank===0)stopDbl();
     blk.style.display='none';
-    if(last!==null&&playing){t+=(now-last)/1000*rate;seek()}
+    if(!dbl&&last!==null&&playing){t+=(now-last)/1000*rate;seek()}
+    meas.textContent='';
   }else{
+    if(!dbl)startDbl();
     const on=1000/(FPS*rate);
-    if(phase==='on'&&now-ph0>=on){phase='off';ph0=now;blk.style.display='block';t=(Math.floor(t*FPS+1e-6)+1)/FPS+0.001;seek()}
-    else if(phase==='off'&&now-ph0>=blank&&!seeking){phase='on';ph0=now;blk.style.display='none'}
+    if(phase==='on'&&now-ph0>=on){ons.push(now-ph0);phase='off';ph0=now;blk.style.display='block'}
+    else if(phase==='off'&&now-ph0>=blank&&nxtReady){
+      offs.push(now-ph0);
+      nxt.style.visibility='visible';cur.style.visibility='hidden';[cur,nxt]=[nxt,cur];
+      k=(k+1)%N();t=k/FPS+0.001;blk.style.display='none';phase='on';ph0=now;prefetch();
+    }
+    if(offs.length>30)offs.shift();if(ons.length>30)ons.shift();
+    const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    if(offs.length)meas.textContent=`Measured on this screen: frame shown ≈ ${ft2(avg(ons))}, black ≈ ${ft2(avg(offs))} (average of last ${offs.length}). Screens refresh every ~17 ms, so times are rounded to that.`;
   }
   last=now;show();requestAnimationFrame(loop);
 }
 const blMs=x=>Math.round(3000*(x/100)**2);
-const blPresets=[0,50,100,200,300,500,1000,2000,3000];
+const blPresets=[0,10,20,30,40,50,60,80,100,150,200,300,500,1000];
 document.getElementById('blpre').innerHTML=blPresets.map(b=>`<button data-b="${b}">${b?b+' ms':'no blank'}</button>`).join('');
 function setBlank(ms){blank=ms;document.getElementById('bl').value=Math.round(100*Math.sqrt(ms/3000));phase='on';ph0=performance.now()}
 document.getElementById('bl').addEventListener('input',e=>{blank=blMs(+e.target.value);phase='on';ph0=performance.now()});
 document.getElementById('blpre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBlank(+b.dataset.b)});
 sl.addEventListener('input',()=>{rate=toRate(+sl.value);show()});
 document.getElementById('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRate(+b.dataset.r)});
-function toggle(){playing=!playing;pp.textContent=playing?'Pause':'Play';pp.classList.toggle('on',playing)}
+function toggle(){if(playing)stopDbl();playing=!playing;pp.textContent=playing?'Pause':'Play';pp.classList.toggle('on',playing)}
 pp.addEventListener('click',toggle);
 function step(n){if(playing)toggle();t=(Math.floor(t*FPS+1e-6)+n)/FPS+0.001;seek()}
 document.getElementById('back').addEventListener('click',()=>step(-1));
