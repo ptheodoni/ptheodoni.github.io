@@ -8,6 +8,9 @@ author_profile: true
 2026
 ---- 
 **December**  
+Opened [Research Questions](https://noes.gr/en/research/theodoni-lab/research-questions/) at Theodoni Lab, Noes: questions generated in the lab but not pursued systematically at the moment, open to anyone who wants to take them up.  
+The first two: [Number Sense in Brains and Machines](https://noes.gr/en/research/theodoni-lab/number-sense/), a test case for assessing AI consciousness, with [Dr. Man Yi Yim](https://myyim.github.io), and [Linguistic Computation & LLM Limitations](https://noes.gr/en/research/theodoni-lab/logoplex-benchmark/).  
+
 Created and launched the [interactive map of women philosophers of the world](https://noes.gr/en/research/theodoni-lab/women-philosophers-of-the-world/), from Enheduanna, the first author known by name, to 1900.  
 About 400 women philosophers across the world, with sources on every card, in Greek and English.  
 
