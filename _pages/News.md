@@ -12,7 +12,7 @@ Opened [Research Questions](https://noes.gr/en/research/theodoni-lab/research-qu
 The first two: [Number Sense in Brains and Machines](https://noes.gr/en/research/theodoni-lab/number-sense/), a test case for assessing AI consciousness, with [Dr. Man Yi Yim](https://myyim.github.io), and [Linguistic Computation & LLM Limitations](https://noes.gr/en/research/theodoni-lab/logoplex-benchmark/).  
 
 Created and launched the [interactive map of women philosophers of the world](https://noes.gr/en/research/theodoni-lab/women-philosophers-of-the-world/), from Enheduanna, the first author known by name, to 1900.  
-About 400 women philosophers across the world, with sources on every card, in Greek and English.  
+Nearly 470 women philosophers across the world, with sources on every card, in Greek and English.  
 
 **November**  
 Created and launched the [interactive map of Greek women intellectuals](https://noes.gr/en/research/theodoni-lab/greek-women-intellectuals/) through 30 centuries, from the 7th century BCE to the early 20th century AD.  
